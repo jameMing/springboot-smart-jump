@@ -1,0 +1,70 @@
+<idea-plugin>
+    <id>com.idea.springboot.smartjump</id>
+    <name>Spring Boot Smart Jump</name>
+    <vendor email="329244119@qq.com">Jame</vendor>
+    <description><![CDATA[
+        <p>在 Spring Boot 项目的 <code>application.yml</code> / <code>application.properties</code> 配置键与 Java 绑定点之间双向跳转。</p>
+        <p><b>支持：</b></p>
+        <ul>
+            <li><code>@ConfigurationProperties</code>（含嵌套字段、kebab-case 松弛绑定）</li>
+            <li><code>@Value("${...}")</code></li>
+            <li><code>@ConditionalOnProperty</code></li>
+        </ul>
+        <p><b>使用：</b>在配置<b>键名</b>或 Java <b>字段名</b>、<code>@Value</code> 字符串上 <b>Ctrl+B</b>（macOS：Cmd+B）。YAML 勿点在 value 上。</p>
+        <p><b>可选依赖：</b>启用 JetBrains 自带 <b>Properties</b> 插件后支持 <code>.properties</code>；仅 YAML 时也可使用。</p>
+        <hr/>
+        <p><b>创作不易 · 支持与联系</b></p>
+        <p>若对你有帮助，<b>有条件的欢迎支持一发（一分也是爱）</b>；如需<b>定制软件 / 企业插件 / 二次开发</b>，欢迎联系。</p>
+        <p>开发者：<b>Jame</b>　QQ：<b>329244119</b></p>
+        <p><b>微信赞赏：</b>插件说明内图片可能被 IDE 拦截，请任选其一：</p>
+        <ul>
+            <li>菜单 <b>帮助 → 微信赞赏 Spring Boot Smart Jump</b></li>
+            <li>设置里搜索 <b>赞赏</b> 或 <b>配置跳转</b>，打开 <b>Spring Boot 配置跳转（赞赏与支持）</b></li>
+            <li><a href="https://raw.githubusercontent.com/jameMing/pay/refs/heads/main/d200831c1929264488f0a9b4e8c0c1da.jpg">在浏览器中打开赞赏二维码</a></li>
+        </ul>
+        <hr/>
+        <p><b>免责声明</b></p>
+        <ul>
+            <li>本插件通过 IDE 静态分析与名称匹配提供导航，不构成对运行期配置、第三方库或自定义 <code>Environment</code> 行为的保证。</li>
+            <li>多模块工程、非标准配置路径、动态占位符等场景可能出现无法跳转或跳转不完整，请以实际代码与文档为准。</li>
+            <li>使用本插件所产生的直接或间接损失（包括但不限于误判、索引耗时、IDE 异常），开发者不承担法律责任；继续使用即视为同意本声明。</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+    <depends>org.jetbrains.plugins.yaml</depends>
+    <depends optional="true" config-file="properties-support.xml">com.intellij.properties</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <psi.referenceContributor
+                language="yaml"
+                implementation="com.idea.springboot.smartjump.reference.YamlConfigReferenceContributor"/>
+        <psi.referenceContributor
+                language="JAVA"
+                implementation="com.idea.springboot.smartjump.reference.JavaConfigReferenceContributor"/>
+        <gotoDeclarationHandler
+                implementation="com.idea.springboot.smartjump.navigation.SpringConfigGotoDeclarationHandler"
+                order="first"/>
+        <applicationConfigurable
+                parent="tools"
+                provider="com.idea.springboot.smartjump.ui.SpringBootSmartJumpSupportConfigurableProvider"
+                id="com.idea.springboot.smartjump.support"
+                displayName="Spring Boot 配置跳转（赞赏与支持）"/>
+    </extensions>
+
+    <actions>
+        <action id="SpringBootSmartJump.ShowDonate"
+                class="com.idea.springboot.smartjump.ui.ShowDonateDialogAction"
+                text="微信赞赏 Spring Boot Smart Jump"
+                description="显示微信赞赏二维码与支持信息">
+            <add-to-group group-id="HelpMenu" anchor="last"/>
+        </action>
+        <action id="SpringBootSmartJump.OpenSupportSettings"
+                class="com.idea.springboot.smartjump.ui.OpenSupportSettingsAction"
+                text="Spring Boot 配置跳转（赞赏与支持）"
+                description="打开赞赏与支持设置页">
+            <add-to-group group-id="HelpMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

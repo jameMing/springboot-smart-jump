@@ -1,0 +1,7 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <psi.referenceContributor
+                language="Properties"
+                implementation="com.idea.springboot.smartjump.reference.PropertiesConfigReferenceContributor"/>
+    </extensions>
+</idea-plugin>
